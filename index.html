@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Joy Oritse | Cyber Security Engineer</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#000000;--surface:#0d0d0d;--surface2:#111111;--text:#ffffff;--text2:#a0a0a0;--text3:#666666;
+  --red:#cc0000;--red-light:#ff4444;--red-glow:rgba(204,0,0,0.3);--border:rgba(255,255,255,0.06);
+  --green:#00ff41;--green-glow:rgba(0,255,65,0.15);
+  --nav-bg:rgba(0,0,0,0.95);--card-bg:#111111;--shadow:0 20px 50px rgba(0,0,0,0.5);
+  --transition:all .35s cubic-bezier(.25,.1,.25,1);
+}
+body.light{
+  --bg:#ffffff;--surface:#f5f5f7;--surface2:#eeeeee;--text:#1c1c1e;--text2:#4a5a4a;--text3:#7a8a7a;
+  --nav-bg:rgba(255,255,255,0.9);--card-bg:#ffffff;--border:rgba(0,0,0,0.08);--shadow:0 4px 20px rgba(0,0,0,0.08);
+}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background .4s,color .4s}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--red),var(--red-light));border-radius:10px}
+.red-text{color:var(--red)}.green-text{color:var(--green)}.container{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+
+/* Navbar */
+.navbar{position:fixed;top:0;width:100%;background:var(--nav-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:1000;border-bottom:1px solid var(--border);transition:var(--transition)}
+.nav-container{max-width:1200px;margin:0 auto;padding:.9rem 1.5rem;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;color:var(--text)}.logo .dot{color:var(--red)}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{color:var(--text2);text-decoration:none;font-weight:500;font-size:.9rem;transition:var(--transition);display:flex;align-items:center;gap:6px}
+.nav-links a:hover,.nav-links a.active{color:var(--red)}
+
+/* Hamburger */
+.hamburger{display:none;flex-direction:column;justify-content:center;width:30px;height:24px;cursor:pointer;z-index:1001;position:relative;gap:6px}
+.hamburger span{display:block;height:2px;width:100%;background:var(--text);border-radius:4px;transition:all .4s cubic-bezier(.68,-.55,.265,1.55)}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,6px);background:var(--red)}
+.hamburger.active span:nth-child(2){opacity:0;transform:translateX(-20px)}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-6px);background:var(--red)}
+
+/* Mobile Menu */
+.mobile-menu{position:fixed;top:0;right:-100%;width:100%;max-width:300px;height:100vh;background:var(--nav-bg);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);z-index:999;padding:5rem 2rem 2rem;transition:right .5s cubic-bezier(.77,.2,.05,1);border-left:1px solid var(--border)}
+.mobile-menu.active{right:0}
+.mobile-menu ul{list-style:none}
+.mobile-menu li{margin-bottom:1.8rem;opacity:0;transform:translateX(30px);animation:slideIn .4s forwards}
+.mobile-menu li:nth-child(1){animation-delay:.1s}.mobile-menu li:nth-child(2){animation-delay:.2s}.mobile-menu li:nth-child(3){animation-delay:.3s}.mobile-menu li:nth-child(4){animation-delay:.4s}.mobile-menu li:nth-child(5){animation-delay:.5s}.mobile-menu li:nth-child(6){animation-delay:.6s}.mobile-menu li:nth-child(7){animation-delay:.7s}
+@keyframes slideIn{to{opacity:1;transform:translateX(0)}}
+.mobile-menu a{color:var(--text);text-decoration:none;font-size:1.3rem;font-weight:600;transition:var(--transition);display:flex;align-items:center;gap:1rem}
+.mobile-menu a i{color:var(--red);font-size:1.1rem;width:22px}
+.mobile-menu a:hover{color:var(--red)}
+.menu-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:998;opacity:0;visibility:hidden;transition:all .3s}
+.menu-overlay.active{opacity:1;visibility:visible}
+
+/* ============================================ */
+/*              HERO SECTION                     */
+/* ============================================ */
+.hero{min-height:100vh;display:flex;align-items:center;padding:5rem 1.5rem 3rem;position:relative;overflow:hidden;background:var(--bg)}
+.hero-wave{position:absolute;bottom:0;left:0;width:100%;line-height:0;z-index:1;pointer-events:none}
+.hero-wave svg{display:block;width:100%;height:auto}
+.hero-container{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:3rem;align-items:center;position:relative;z-index:2}
+.hero-content{text-align:center;max-width:600px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(204,0,0,.12);color:var(--red);padding:.4rem 1.2rem;border-radius:50px;font-size:.75rem;font-weight:600;margin-bottom:1.5rem;border:1px solid rgba(204,0,0,.3);animation:fadeInUp .8s ease}
+.badge .pulse{width:7px;height:7px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+
+.hero-content h1{font-size:2.2rem;margin-bottom:1rem;line-height:1.3;animation:fadeInUp .8s ease .2s both;min-height:3.5rem}
+.hero-content h1 .typed-text{color:var(--red)}
+.hero-content h1 .cursor{display:inline-block;width:3px;height:1.1em;background:var(--red);margin-left:2px;animation:blink .7s step-end infinite;vertical-align:middle}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+.hero-content .subtitle{font-size:1rem;color:var(--text2);margin-bottom:2rem;animation:fadeInUp .8s ease .4s both;min-height:1.5rem}
+.hero-content .subtitle .highlight-red{color:var(--red);font-weight:600}
+.hero-content .subtitle .highlight-green{color:var(--green);font-weight:600}
+
+.hero-buttons{display:flex;gap:1rem;margin-bottom:2rem;flex-wrap:wrap;justify-content:center;animation:fadeInUp .8s ease .6s both}
+.btn-primary{background:var(--red);color:#fff;padding:.8rem 1.8rem;border-radius:50px;text-decoration:none;font-weight:600;font-size:.9rem;transition:var(--transition);display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer}
+.btn-primary:hover{background:var(--red-light);transform:translateY(-3px);box-shadow:0 15px 30px var(--red-glow)}
+.btn-primary:hover i{transform:translateX(5px)}.btn-primary i{transition:transform .3s}
+.btn-secondary{border:2px solid var(--green);color:var(--text);padding:.8rem 1.8rem;border-radius:50px;text-decoration:none;font-weight:600;font-size:.9rem;transition:var(--transition);display:inline-flex;align-items:center;gap:8px;background:transparent;cursor:pointer}
+.btn-secondary:hover{background:rgba(0,255,65,.08);transform:translateY(-3px);border-color:var(--green)}
+
+.social-links{display:flex;gap:1.5rem;justify-content:center;animation:fadeInUp .8s ease .8s both;flex-wrap:wrap}
+.social-links a{color:var(--text2);text-decoration:none;transition:var(--transition);font-size:1.2rem;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--surface2)}
+.social-links a:hover{color:var(--green);transform:translateY(-3px);border-color:var(--green);background:rgba(0,255,65,.05)}
+
+/* Hero Images */
+.hero-images{position:relative;width:100%;max-width:400px;animation:slideInRight 1s ease .3s both;display:flex;justify-content:center;align-items:center}
+@keyframes slideInRight{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:translateX(0)}}
+.image-stack{position:relative;display:flex;align-items:center;justify-content:center}
+
+.bubble-1{position:relative;z-index:2}
+.bubble-1 .bubble-img{width:240px;height:240px;border:3px solid var(--red);object-fit:cover;box-shadow:0 0 40px var(--red-glow);transition:var(--transition);display:block;animation:morphing 8s ease-in-out infinite}
+.bubble-1 .bubble-img:hover{box-shadow:0 0 60px rgba(204,0,0,.5);transform:scale(1.03)}
+.bubble-1 .bubble-glow{position:absolute;inset:-8px;border-radius:inherit;background:linear-gradient(135deg,var(--red),transparent,var(--green));opacity:.2;filter:blur(20px);z-index:-1;animation:morphing 8s ease-in-out infinite}
+
+.bubble-2{position:relative;z-index:1;margin-left:-60px;margin-top:40px}
+.bubble-2 .bubble-img{width:170px;height:170px;border:3px solid var(--green);object-fit:cover;box-shadow:0 0 30px rgba(0,255,65,.15);transition:var(--transition);display:block;animation:morphing 8s ease-in-out infinite reverse;animation-delay:1s}
+.bubble-2 .bubble-img:hover{box-shadow:0 0 50px rgba(0,255,65,.3);transform:scale(1.03)}
+.bubble-2 .bubble-glow{position:absolute;inset:-8px;border-radius:inherit;background:linear-gradient(135deg,var(--green),transparent,var(--red));opacity:.15;filter:blur(20px);z-index:-1;animation:morphing 8s ease-in-out infinite reverse;animation-delay:1s}
+
+@keyframes morphing{
+  0%{border-radius:40% 60% 30% 70% / 50% 40% 60% 50%}
+  25%{border-radius:60% 40% 50% 50% / 40% 60% 40% 60%}
+  50%{border-radius:50% 50% 40% 60% / 60% 40% 60% 40%}
+  75%{border-radius:45% 55% 60% 40% / 55% 45% 55% 45%}
+  100%{border-radius:40% 60% 30% 70% / 50% 40% 60% 50%}
+}
+
+/* ============================================ */
+/*              ABOUT ME SECTION                */
+/* ============================================ */
+.about-section{padding:5rem 1.5rem;background:var(--surface);position:relative;overflow:hidden}
+.about-wrapper{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:3rem;align-items:center}
+.section-header{text-align:center;margin-bottom:1rem}
+.section-tag{color:var(--green);text-transform:uppercase;font-size:.7rem;letter-spacing:3px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.section-header h2{font-size:2rem;margin-top:.5rem;color:var(--text)}
+.section-header h2 .red-text{color:var(--red)}
+.section-header h2 .green-text{color:var(--green)}
+.section-header p{color:var(--text2);margin-top:.5rem;font-size:.9rem}
+.about-content{display:flex;flex-direction:column;gap:2.5rem;align-items:center;width:100%}
+.about-image-wrapper{flex-shrink:0}
+.about-img{width:220px;height:220px;border-radius:9px;object-fit:cover;display:block;transition:var(--transition)}
+.about-img:hover{transform:scale(1.02)}
+.about-text{flex:1;max-width:700px;width:100%}
+.about-text .type-wrapper{font-size:1rem;color:var(--text2);line-height:1.9}
+.about-text .type-wrapper .typed-about{color:var(--text)}
+.about-text .type-wrapper .highlight-red{color:var(--red);font-weight:600}
+.about-text .type-wrapper .highlight-green{color:var(--green);font-weight:600}
+.about-text .type-wrapper .cursor-about{display:inline-block;width:2px;height:1.1em;background:var(--green);margin-left:2px;animation:blink .7s step-end infinite;vertical-align:middle}
+.about-text .type-wrapper .paragraph-break{display:block;height:0.8rem}
+
+/* ============================================ */
+/*              CERTIFICATES SECTION            */
+/* ============================================ */
+.certificates-section {
+  padding: 5rem 1.5rem;
+  background: var(--bg);
+  position: relative;
+}
+
+.cert-single-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.cert-single-card {
+  position: relative;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.cert-single-card:hover {
+  border-color: var(--red);
+  box-shadow: 0 20px 50px rgba(204,0,0,0.15);
+  transform: scale(1.01);
+}
+
+.cert-single-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+}
+
+.cert-single-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 2rem 1.5rem 1.5rem;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  color: white;
+  font-size: 0.9rem;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.cert-single-card:hover .cert-single-overlay {
+  opacity: 1;
+}
+
+.cert-single-overlay i {
+  font-size: 1.4rem;
+  color: var(--green);
+}
+
+/* ============================================ */
+/*              SERVICES SECTION                */
+/* ============================================ */
+.services-section{padding:5rem 1.5rem;background:var(--bg);position:relative}
+.services-grid{display:grid;grid-template-columns:1fr;gap:1.5rem;max-width:1200px;margin:0 auto}
+.service-card{background:var(--card-bg);border-radius:20px;padding:2rem;border:1px solid var(--border);transition:var(--transition);position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,var(--red),transparent);transform:translateX(-100%);transition:transform .6s}
+.service-card:hover::before{transform:translateX(100%)}
+.service-card:hover{transform:translateY(-6px);border-color:var(--red);box-shadow:0 20px 40px rgba(204,0,0,.1)}
+.service-card .service-icon{font-size:2.2rem;color:var(--red);margin-bottom:1rem}
+.service-card h3{font-size:1.2rem;color:var(--text);margin-bottom:.6rem}
+.service-card p{color:var(--text2);font-size:.9rem;line-height:1.7;margin-bottom:1rem}
+.service-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.service-tags span{background:rgba(204,0,0,.1);color:var(--red);padding:.3rem .8rem;border-radius:20px;font-size:.7rem;font-weight:500;border:1px solid rgba(204,0,0,.15)}
+
+/* ============================================ */
+/*              ORBITAL SKILLS SECTION          */
+/* ============================================ */
+.skills-section {
+  padding: 5rem 1.5rem;
+  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+}
+
+.orbital-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 0;
+  width: 100%;
+}
+
+.orbital-container {
+  position: relative;
+  width: 800px;
+  height: 800px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.orbital-core {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, var(--red), #660000);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  color: #fff;
+  box-shadow: 0 0 60px var(--red-glow);
+  z-index: 10;
+  animation: corePulse 2s ease-in-out infinite;
+  border: 2px solid var(--red);
+}
+
+@keyframes corePulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 40px var(--red-glow); }
+  50% { transform: scale(1.08); box-shadow: 0 0 80px rgba(204,0,0,0.6); }
+}
+
+.orbit-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ring-1 {
+  width: 320px;
+  height: 320px;
+  border: 1px solid rgba(204,0,0,0.15);
+  animation: spin 16s linear infinite;
+}
+
+.ring-2 {
+  width: 480px;
+  height: 480px;
+  border: 1px solid rgba(0,255,65,0.1);
+  animation: spin 22s linear infinite reverse;
+}
+
+.ring-3 {
+  width: 640px;
+  height: 640px;
+  border: 1px solid rgba(204,0,0,0.07);
+  animation: spin 28s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.orbit-skill {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: var(--card-bg);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--text);
+  gap: 2px;
+  text-align: center;
+  padding: 4px;
+  line-height: 1.2;
+}
+
+.orbit-skill i {
+  font-size: 1.5rem;
+  color: var(--red);
+  transition: var(--transition);
+}
+
+.orbit-skill:hover {
+  transform: scale(1.4) !important;
+  border-color: var(--red);
+  box-shadow: 0 0 40px var(--red-glow);
+  z-index: 20;
+  background: var(--surface);
+}
+
+.orbit-skill:hover i {
+  color: var(--green);
+}
+
+.orbit-skill {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(calc(var(--angle) * 1deg)) translateX(calc(var(--radius) * 1px)) rotate(calc(var(--angle) * -1deg));
+}
+
+.ring-1 .orbit-skill { --radius: 160; }
+.ring-2 .orbit-skill { --radius: 240; }
+.ring-3 .orbit-skill { --radius: 320; }
+
+.orbital-glow-1 {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(204,0,0,0.08), transparent 70%);
+  animation: glowPulse 3s ease-in-out infinite;
+  z-index: 0;
+}
+
+.orbital-glow-2 {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,255,65,0.05), transparent 70%);
+  animation: glowPulse 4s ease-in-out infinite reverse;
+  z-index: 0;
+}
+
+@keyframes glowPulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+/* ============================================ */
+/*              PORTFOLIO SECTION              */
+/* ============================================ */
+.portfolio-section{padding:5rem 1.5rem;background:var(--bg);position:relative;overflow:hidden}
+.portfolio-wrapper{max-width:1300px;margin:0 auto}
+.portfolio-scroll-container{position:relative;overflow:hidden;padding:1rem 0}
+.portfolio-track{display:flex;gap:2rem;animation:scroll 20s linear infinite;width:max-content}
+.portfolio-track:hover{animation-play-state:paused}
+.portfolio-item{min-width:240px;background:var(--card-bg);border-radius:16px;border:1px solid var(--border);overflow:hidden;transition:var(--transition);cursor:pointer;flex-shrink:0}
+.portfolio-item:hover{transform:translateY(-8px);border-color:var(--red);box-shadow:0 20px 40px rgba(204,0,0,.1)}
+.portfolio-item .port-img{width:100%;height:200px;object-fit:cover;display:block;background:var(--surface2)}
+.portfolio-item .port-info{padding:1.2rem;text-align:center}
+.portfolio-item .port-info h3{font-size:1.1rem;color:var(--text);margin-bottom:4px}
+.portfolio-item .port-info p{font-size:.8rem;color:var(--text2)}
+.portfolio-item .port-overlay{position:absolute;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;opacity:0;transition:var(--transition);border-radius:16px}
+.portfolio-item:hover .port-overlay{opacity:1}
+.portfolio-item .port-overlay i{color:var(--green);font-size:2.5rem}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* Lightbox Modal */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .3s;padding:2rem}
+.lightbox.active{opacity:1;visibility:visible}
+.lightbox img{max-width:90%;max-height:85vh;object-fit:contain;border-radius:12px;border:2px solid var(--red);box-shadow:0 0 60px var(--red-glow);transform:scale(.9);transition:transform .3s}
+.lightbox.active img{transform:scale(1)}
+.lightbox-close{position:absolute;top:30px;right:40px;color:white;font-size:2.5rem;cursor:pointer;transition:var(--transition);background:none;border:none}
+.lightbox-close:hover{color:var(--red);transform:rotate(90deg)}
+
+/* ============================================ */
+/*              CONTACT SECTION                */
+/* ============================================ */
+.contact-section{padding:5rem 1.5rem;background:var(--surface)}
+.contact-wrapper{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;gap:2.5rem}
+.contact-info h2{font-size:1.8rem;margin:.5rem 0 1rem;color:var(--text)}
+.contact-info p{color:var(--text2);margin-bottom:1.5rem;font-size:.9rem}
+.contact-details{display:flex;flex-direction:column;gap:1rem}
+.contact-item{font-size:.9rem;color:var(--text);display:flex;align-items:center;gap:12px}
+.contact-item i{color:var(--red);width:20px}
+.contact-item a{color:var(--text);text-decoration:none;transition:var(--transition)}
+.contact-item a:hover{color:var(--red)}
+.contact-form{display:flex;flex-direction:column;gap:1rem}
+.contact-form input,.contact-form textarea{background:var(--card-bg);border:1px solid var(--border);padding:1rem;border-radius:12px;color:var(--text);font-family:inherit;font-size:.9rem;transition:var(--transition)}
+.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 20px rgba(204,0,0,.1)}
+.contact-form .btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none!important}
+
+/* WhatsApp Float */
+.whatsapp-float{position:fixed;bottom:28px;right:28px;width:58px;height:58px;background:#25d366;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;box-shadow:0 8px 28px rgba(37,211,102,.4);z-index:997;transition:var(--transition);animation:whatsappBounce 2s infinite;text-decoration:none;border:none}
+.whatsapp-float:hover{transform:scale(1.12);box-shadow:0 12px 35px rgba(37,211,102,.6);color:white}
+@keyframes whatsappBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.whatsapp-tooltip{position:absolute;right:70px;background:var(--text);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:.78rem;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.whatsapp-float:hover .whatsapp-tooltip{opacity:1}
+
+/* ============================================ */
+/* FLOATING THEME TOGGLE BUTTON                */
+/* ============================================ */
+.float-theme-toggle {
+  position: fixed;
+  bottom: 100px;
+  right: 28px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-size: 1.4rem;
+  cursor: pointer;
+  z-index: 999;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.float-theme-toggle:hover {
+  transform: scale(1.12);
+  border-color: var(--red);
+  box-shadow: 0 8px 35px var(--red-glow);
+}
+
+.float-theme-toggle i {
+  transition: var(--transition);
+}
+
+.float-theme-toggle:hover i {
+  color: var(--red);
+}
+
+/* Responsive */
+@media(min-width:768px){
+  .hero-container{flex-direction:row;justify-content:space-between;text-align:left}
+  .hero-content{text-align:left;max-width:500px}
+  .hero-content h1{font-size:3rem}
+  .hero-buttons,.social-links{justify-content:flex-start}
+  .hero-images{max-width:450px}
+  .bubble-1 .bubble-img{width:270px;height:270px}
+  .bubble-2 .bubble-img{width:190px;height:190px}
+  .bubble-2{margin-left:-70px;margin-top:50px}
+  .about-content{flex-direction:row;align-items:center;gap:3rem}
+  .about-img{width:260px;height:260px}
+  .about-text .type-wrapper{font-size:1.05rem}
+  .contact-wrapper{flex-direction:row}
+  .contact-info,.contact-form{flex:1}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:1024px){
+  .hero-content h1{font-size:3.5rem}
+  .bubble-1 .bubble-img{width:300px;height:300px}
+  .bubble-2 .bubble-img{width:210px;height:210px}
+  .bubble-2{margin-left:-80px;margin-top:60px}
+}
+@media(max-width:767px){
+  .nav-links{display:none}.hamburger{display:flex}
+  .hero-content h1{font-size:1.8rem;min-height:2.8rem}
+  .bubble-1 .bubble-img{width:160px;height:160px}
+  .bubble-2 .bubble-img{width:120px;height:120px}
+  .bubble-2{margin-left:-35px;margin-top:25px}
+  .social-links{gap:0.8rem}
+  .social-links a{width:36px;height:36px;font-size:1rem}
+  .about-img{width:180px;height:180px}
+  .about-text .type-wrapper{font-size:.9rem}
+  .portfolio-item{min-width:180px}
+  .portfolio-item .port-img{height:150px}
+  .lightbox img{max-width:95%;max-height:70vh}
+  .lightbox-close{top:20px;right:20px;font-size:1.8rem}
+  .service-card{padding:1.5rem}
+  .float-theme-toggle {
+    bottom: 100px;
+    right: 16px;
+    width: 48px;
+    height: 48px;
+    font-size: 1.2rem;
+  }
+}
+@media(max-width:850px){
+  .orbital-container{width:580px;height:580px}
+  .orbital-core{width:65px;height:65px;font-size:1.8rem}
+  .orbit-skill{width:70px;height:70px;font-size:.55rem}
+  .orbit-skill i{font-size:1.3rem}
+  .ring-1{width:240px;height:240px}
+  .ring-2{width:360px;height:360px}
+  .ring-3{width:470px;height:470px}
+  .ring-1 .orbit-skill{--radius:120}
+  .ring-2 .orbit-skill{--radius:180}
+  .ring-3 .orbit-skill{--radius:235}
+}
+@media(max-width:600px){
+  .orbital-container{width:380px;height:380px}
+  .orbital-core{width:50px;height:50px;font-size:1.3rem}
+  .orbit-skill{width:55px;height:55px;font-size:.45rem}
+  .orbit-skill i{font-size:1rem}
+  .ring-1{width:160px;height:160px}
+  .ring-2{width:240px;height:240px}
+  .ring-3{width:310px;height:310px}
+  .ring-1 .orbit-skill{--radius:80}
+  .ring-2 .orbit-skill{--radius:120}
+  .ring-3 .orbit-skill{--radius:155}
+  .cert-single-wrapper{max-width:100%;padding:0 .5rem}
+  .cert-single-overlay{padding:1.5rem 1rem 1rem;font-size:.8rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================ -->
+<!-- NAVBAR                                       -->
+<!-- ============================================ -->
+<nav class="navbar"><div class="nav-container">
+  <div class="logo">Joy<span class="dot">.</span></div>
+  <ul class="nav-links">
+    <li><a href="#home" class="active"><i class="fas fa-shield-alt"></i> Home</a></li>
+    <li><a href="#about"><i class="fas fa-user"></i> About</a></li>
+    <li><a href="#certificates"><i class="fas fa-certificate"></i> Certificate</a></li>
+    <li><a href="#services"><i class="fas fa-cogs"></i> Services</a></li>
+    <li><a href="#skills"><i class="fas fa-satellite-dish"></i> Skills</a></li>
+    <li><a href="#portfolio"><i class="fas fa-folder-open"></i> Portfolio</a></li>
+    <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</div></nav>
+
+<!-- Mobile Menu -->
+<div class="menu-overlay" id="menuOverlay"></div>
+<div class="mobile-menu" id="mobileMenu"><ul>
+  <li><a href="#home"><i class="fas fa-shield-alt"></i> Home</a></li>
+  <li><a href="#about"><i class="fas fa-user"></i> About</a></li>
+  <li><a href="#certificates"><i class="fas fa-certificate"></i> Certificate</a></li>
+  <li><a href="#services"><i class="fas fa-cogs"></i> Services</a></li>
+  <li><a href="#skills"><i class="fas fa-satellite-dish"></i> Skills</a></li>
+  <li><a href="#portfolio"><i class="fas fa-folder-open"></i> Portfolio</a></li>
+  <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+</ul></div>
+
+<!-- ============================================ -->
+<!-- HERO SECTION                                 -->
+<!-- ============================================ -->
+<section id="home" class="hero">
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="badge"><span class="pulse"></span> 🔒 CYBER SECURITY ENGINEER</div>
+      <h1>
+        <span class="typed-text" id="typedHero"></span>
+        <span class="cursor" id="cursorHero"></span>
+      </h1>
+      <p class="subtitle">
+        <span class="highlight-red">Cyber Security</span> <span class="highlight-green">Engineer</span>
+      </p>
+      <div class="hero-buttons">
+        <a href="#services" class="btn-primary">My Services <i class="fas fa-arrow-right"></i></a>
+        <a href="#contact" class="btn-secondary">Contact Me <i class="fas fa-eye"></i></a>
+      </div>
+      <div class="social-links">
+        <a href="#" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        <a href="https://wa.me/2348142200881" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="hero-images">
+      <div class="image-stack">
+        <div class="bubble-1">
+          <div class="bubble-glow"></div>
+          <img src="f245a576-8008-405b-bcb4-f53002a70ccc.jpeg" alt="Joy Oritse" class="bubble-img">
+        </div>
+        <div class="bubble-2">
+          <div class="bubble-glow"></div>
+          <img src="d7c7a958-431a-4fbc-a90b-7fc148155a11.jpeg" alt="Joy Oritse" class="bubble-img">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-wave"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,69.3C960,85,1056,107,1152,101.3C1248,96,1344,64,1392,48L1440,32L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z" fill="var(--surface)" opacity=".9"/><path d="M0,96L48,90.7C96,85,192,75,288,80C384,85,480,107,576,112C672,117,768,107,864,90.7C960,75,1056,53,1152,58.7C1248,64,1344,96,1392,112L1440,128L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z" fill="var(--red)" opacity=".1"/></svg></div>
+</section>
+
+<!-- ============================================ -->
+<!-- ABOUT ME SECTION                             -->
+<!-- ============================================ -->
+<section id="about" class="about-section">
+  <div class="about-wrapper">
+    <div class="section-header">
+      <span class="section-tag"><i class="fas fa-user"></i> About Me</span>
+      <h2>Who is <span class="red-text">Joy</span> <span class="green-text">Oritse</span>?</h2>
+    </div>
+    <div class="about-content">
+      <div class="about-image-wrapper">
+        <img src="d7c7a958-431a-4fbc-a90b-7fc148155a11.jpeg" alt="Joy Oritse" class="about-img">
+      </div>
+      <div class="about-text">
+        <div class="type-wrapper">
+          <span class="typed-about" id="typedAbout"></span>
+          <span class="cursor-about" id="cursorAbout"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- CERTIFICATIONS SECTION                       -->
+<!-- ============================================ -->
+<section id="certificates" class="certificates-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag"><i class="fas fa-certificate"></i> Certification</span>
+      <h2>My <span class="red-text">Credential</span></h2>
+      <p style="color:var(--text2);margin-top:0.5rem;font-size:.9rem">Click the certificate to view full image</p>
+    </div>
+    <div class="cert-single-wrapper">
+      <div class="cert-single-card" id="certSingle">
+        <img src="IMG_4397.jpeg" alt="Joy Oritse Certificate" class="cert-single-img" onerror="this.src='https://via.placeholder.com/600x400/1a1a1a/cc0000?text=Certificate'">
+        <div class="cert-single-overlay">
+          <i class="fas fa-expand"></i>
+          <span>Click to view full</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- SERVICES SECTION                             -->
+<!-- ============================================ -->
+<section id="services" class="services-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag"><i class="fas fa-cogs"></i> Services</span>
+      <h2>One of my <span class="red-text">finest</span> specialties</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-network-wired"></i></div>
+        <h3>Network Attacks</h3>
+        <p>I'm able to use some powerful set of tools and methods like Airmon-ng, Evil Twin, Bruteforce, Wireshark and Mitm. These allow me to conduct a range of attacks and analyses on networks, identify vulnerabilities and potential entry points for unauthorized access.</p>
+        <div class="service-tags">
+          <span>Airmon-ng</span><span>Evil Twin</span><span>Bruteforce</span><span>Wireshark</span><span>Mitm</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-key"></i></div>
+        <h3>Password Attacks</h3>
+        <p>I'm able to use multiple techniques in order to attack passwords like Cryptography, Pass-The-Hash, Bruteforce and Phishing attacks. These allow me to intercept accounts with the so called secure passwords.</p>
+        <div class="service-tags">
+          <span>Cryptography</span><span>Pass-The-Hash</span><span>Bruteforce</span><span>Phishing</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-globe"></i></div>
+        <h3>Website Attacks</h3>
+        <p>I'm able to use vulnerabilities to my advantage like SQL- and XSS injections, SSRF, No-Redirect, Wordpress vulnerabilities and Web Shells. These allow to gain unauthorized access to Databases, Admin panels and Server Backdoors.</p>
+        <div class="service-tags">
+          <span>SQL Injection</span><span>XSS</span><span>SSRF</span><span>WordPress</span><span>Web Shells</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-server"></i></div>
+        <h3>Server Attacks</h3>
+        <p>I'm able to use powerful set of tools and methods like DNS Floods, TCP/UDP attacks, Nmap, FTP/SSH attacks and Firewall Bypasses (Nmap). These allow me to gain unauthorized access to servers and clients and put them offline.</p>
+        <div class="service-tags">
+          <span>DNS Flood</span><span>TCP/UDP</span><span>Nmap</span><span>FTP/SSH</span><span>Firewall Bypass</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- SKILLS SECTION                               -->
+<!-- ============================================ -->
+<section id="skills" class="skills-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag"><i class="fas fa-satellite-dish"></i> Skills</span>
+      <h2>Mastering skills that are beyond <span class="red-text">legal</span></h2>
+      <p style="color:var(--text2);margin-top:0.5rem;font-size:.9rem">🔄 Hover to pause the orbital radar</p>
+    </div>
+    <div class="orbital-wrapper">
+      <div class="orbital-container">
+        <div class="orbital-core"><i class="fas fa-shield-alt"></i></div>
+        <div class="orbit-ring ring-1">
+          <div class="orbit-skill" style="--angle: 0deg;"><i class="fas fa-network-wired"></i><span>Network</span></div>
+          <div class="orbit-skill" style="--angle: 120deg;"><i class="fas fa-skull"></i><span>Brute Force</span></div>
+          <div class="orbit-skill" style="--angle: 240deg;"><i class="fab fa-linux"></i><span>Linux</span></div>
+        </div>
+        <div class="orbit-ring ring-2">
+          <div class="orbit-skill" style="--angle: 30deg;"><i class="fas fa-bug"></i><span>Acunetix</span></div>
+          <div class="orbit-skill" style="--angle: 150deg;"><i class="fas fa-code"></i><span>Injections</span></div>
+          <div class="orbit-skill" style="--angle: 270deg;"><i class="fas fa-shield-virus"></i><span>Burp Suite</span></div>
+        </div>
+        <div class="orbit-ring ring-3">
+          <div class="orbit-skill" style="--angle: 60deg;"><i class="fas fa-eye"></i><span>Wireshark</span></div>
+          <div class="orbit-skill" style="--angle: 180deg;"><i class="fas fa-terminal"></i><span>Metasploit</span></div>
+          <div class="orbit-skill" style="--angle: 300deg;"><i class="fas fa-user-secret"></i><span>Social Eng</span></div>
+        </div>
+        <div class="orbital-glow-1"></div>
+        <div class="orbital-glow-2"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PORTFOLIO SECTION                            -->
+<!-- ============================================ -->
+<section id="portfolio" class="portfolio-section">
+  <div class="portfolio-wrapper">
+    <div class="section-header">
+      <span class="section-tag"><i class="fas fa-folder-open"></i> Portfolio</span>
+      <h2>Homemade projects to become the <span class="red-text">best</span></h2>
+      <p style="color:var(--text2);margin-top:0.5rem;font-size:.9rem">Hover to pause scrolling • Click to view full image</p>
+    </div>
+    <div class="portfolio-scroll-container">
+      <div class="portfolio-track" id="portfolioTrack"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- CONTACT SECTION                              -->
+<!-- ============================================ -->
+<section id="contact" class="contact-section">
+  <div class="contact-wrapper">
+    <div class="contact-info">
+      <span class="section-tag"><i class="fas fa-shield-alt"></i> Get in touch</span>
+      <h2>Let's secure your <span class="red-text">digital world</span></h2>
+      <p>Ready to protect your business from cyber threats? Let's talk security.</p>
+      <div class="contact-details">
+    
+        <div class="contact-item"><i class="fas fa-phone-alt"></i> <a href="tel:+2348149317639">+2348142200881</a></div>
+        <div class="contact-item"><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</div>
+      </div>
+    </div>
+    <form class="contact-form" id="contactForm" action="https://formspree.io/f/yourFormID" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" rows="4" placeholder="Tell me about your security needs" required></textarea>
+      <button type="submit" class="btn-primary">Secure My Business <i class="fas fa-shield-alt"></i></button>
+    </form>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- FLOATING THEME TOGGLE BUTTON                -->
+<!-- ============================================ -->
+<button class="float-theme-toggle" id="themeToggleFloat" title="Toggle theme">
+  <i class="fas fa-sun"></i>
+</button>
+
+<!-- ============================================ -->
+<!-- WHATSAPP FLOATING BUTTON                     -->
+<!-- ============================================ -->
+<a href="https://wa.me/2348142200881?text=Hello%20Joy!%20I%20saw%20your%20portfolio%20and%20I%20need%20security%20help" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+  <span class="whatsapp-tooltip">Chat with me!</span>
+</a>
+
+<!-- ============================================ -->
+<!-- LIGHTBOX MODAL                              -->
+<!-- ============================================ -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">&times;</button>
+  <img id="lightboxImage" src="" alt="Portfolio Image">
+</div>
+
+<!-- ============================================ -->
+<!-- SCRIPTS                                      -->
+<!-- ============================================ -->
+<script>
+// ============================================
+// PORTFOLIO DATA
+// ============================================
+const portfolioItems = [
+    { name: 'Acunetix', desc: 'Web Vulnerability Scanner', img: 'IMG_4185.jpeg' },
+    { name: 'Burp Suite', desc: 'Web Security Testing', img: 'IMG_4184.jpeg' },
+    { name: 'Nmap', desc: 'Network Mapping', img: 'IMG_4183.jpeg' },
+    { name: 'Wireshark', desc: 'Packet Analysis', img: 'IMG_4182.jpeg' },
+    { name: 'SQLMap', desc: 'SQL Injection Testing', img: 'IMG_4181.jpeg' }
+];
+
+// ============================================
+// BUILD PORTFOLIO TRACK
+// ============================================
+const track = document.getElementById('portfolioTrack');
+
+function createPortfolioCard(item) {
+    return `
+        <div class="portfolio-item" data-img="${item.img}">
+            <div style="position:relative;overflow:hidden">
+                <img src="${item.img}" alt="${item.name}" class="port-img" onerror="this.src='https://via.placeholder.com/300x200/1a1a1a/cc0000?text=${encodeURIComponent(item.name)}'">
+                <div class="port-overlay">
+                    <i class="fas fa-expand"></i>
+                </div>
+            </div>
+            <div class="port-info">
+                <h3>${item.name}</h3>
+                <p>${item.desc}</p>
+            </div>
+        </div>
+    `;
+}
+
+function buildTrack() {
+    let html = '';
+    for (let i = 0; i < 3; i++) {
+        portfolioItems.forEach(item => {
+            html += createPortfolioCard(item);
+        });
+    }
+    track.innerHTML = html;
+    
+    document.querySelectorAll('.portfolio-item').forEach(item => {
+        item.addEventListener('click', function() {
+            const imgSrc = this.dataset.img;
+            openLightbox(imgSrc);
+        });
+    });
+}
+buildTrack();
+
+// ============================================
+// LIGHTBOX
+// ============================================
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightboxImage');
+const lightboxClose = document.getElementById('lightboxClose');
+
+function openLightbox(src) {
+    lightboxImage.src = src;
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+lightboxClose.addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+});
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeLightbox();
+});
+
+// ============================================
+// HAMBURGER MENU
+// ============================================
+const hamburger=document.getElementById('hamburger'),mobileMenu=document.getElementById('mobileMenu'),menuOverlay=document.getElementById('menuOverlay');
+function toggleMenu(){hamburger.classList.toggle('active');mobileMenu.classList.toggle('active');menuOverlay.classList.toggle('active');document.body.style.overflow=mobileMenu.classList.contains('active')?'hidden':''}
+hamburger.addEventListener('click',toggleMenu);menuOverlay.addEventListener('click',toggleMenu);
+document.querySelectorAll('.mobile-menu a').forEach(l=>l.addEventListener('click',toggleMenu));
+
+// ============================================
+// FLOATING THEME TOGGLE
+// ============================================
+const themeToggleFloat = document.getElementById('themeToggleFloat');
+
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  const icon = document.body.classList.contains('light') ? 'fa-moon' : 'fa-sun';
+  themeToggleFloat.innerHTML = `<i class="fas ${icon}"></i>`;
+  localStorage.setItem('joy-theme', document.body.classList.contains('light') ? 'light' : 'dark');
+}
+
+themeToggleFloat.addEventListener('click', toggleTheme);
+
+// Set initial icon based on saved theme
+if (localStorage.getItem('joy-theme') === 'light') {
+  document.body.classList.add('light');
+  themeToggleFloat.innerHTML = '<i class="fas fa-moon"></i>';
+} else {
+  document.body.classList.remove('light');
+  themeToggleFloat.innerHTML = '<i class="fas fa-sun"></i>';
+}
+
+// ============================================
+// SMOOTH SCROLL
+// ============================================
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',function(e){e.preventDefault();const t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'})}));
+
+// ============================================
+// ACTIVE LINK
+// ============================================
+const sections=document.querySelectorAll('section'),navItems=[...document.querySelectorAll('.nav-links a'),...document.querySelectorAll('.mobile-menu a')];
+window.addEventListener('scroll',()=>{let c='';sections.forEach(s=>{if(scrollY>=s.offsetTop-200)c=s.getAttribute('id')});navItems.forEach(l=>{l.classList.remove('active');if(l.getAttribute('href')==='#'+c)l.classList.add('active')})});
+
+// ============================================
+// TYPING EFFECT - HERO
+// ============================================
+const heroText = "Joy Oritse";
+const heroElement = document.getElementById('typedHero');
+const heroCursor = document.getElementById('cursorHero');
+let heroIndex = 0;
+
+function typeHero() {
+    if (heroIndex < heroText.length) {
+        heroElement.textContent += heroText.charAt(heroIndex);
+        heroIndex++;
+        setTimeout(typeHero, 15);
+    } else {
+        setTimeout(() => {
+            heroCursor.style.display = 'none';
+        }, 1500);
+    }
+}
+
+window.addEventListener('load', () => {
+    setTimeout(typeHero, 500);
+});
+
+// ============================================
+// TYPING EFFECT - ABOUT ME (UPDATED AGE TO 23)
+// ============================================
+const aboutParagraphs = [
+    `A self-taught <span class="highlight-green">Cyber Security Engineer</span> with a passion for protecting the digital world.`,
+    `Hi, I'm <span class="highlight-red">JOY Oritse</span> — a 27-year-old based in Lagos, Nigeria. My journey into Cyber Security began with a simple curiosity: <span class="highlight-green">"How do systems break, and how can we make them stronger?"</span> Today, that curiosity has evolved into a mission to ensure security remains a top priority in our rapidly evolving digital landscape.`,
+    `I stay sharp by solving <span class="highlight-red">Capture The Flag (CTF)</span> challenges, hunting vulnerabilities, and keeping up with the latest developments in IT security. When I'm not deep in code or penetration testing, you'll find me listening to music, watching movies, or diving into podcasts like <span class="highlight-green">Darknet Diaries</span> and <span class="highlight-green">Security Now</span>.`,
+    `My ultimate goal? To become a <span class="highlight-red">Penetration Tester</span> who doesn't just find weaknesses but understands how to fortify systems against them. I'm constantly on the lookout for newly discovered vulnerabilities, challenging myself to uncover what others might overlook.`,
+    `At the end of the day, I want to leave a mark — a world where security isn't an afterthought but a foundation. Even if it goes unnoticed, I'll keep fighting for a <span class="highlight-green">safer digital future</span>.`
+];
+
+const aboutElement = document.getElementById('typedAbout');
+const aboutCursor = document.getElementById('cursorAbout');
+let currentParagraph = 0;
+let currentCharIndex = 0;
+let aboutStarted = false;
+
+function typeParagraph() {
+    if (currentParagraph >= aboutParagraphs.length) {
+        setTimeout(() => {
+            aboutCursor.style.display = 'none';
+        }, 1000);
+        return;
+    }
+    
+    const html = aboutParagraphs[currentParagraph];
+    
+    if (currentCharIndex === 0 && currentParagraph > 0) {
+        aboutElement.innerHTML += '<span class="paragraph-break"></span>';
+    }
+    
+    if (currentCharIndex < html.length) {
+        const nextChar = html.charAt(currentCharIndex);
+        
+        if (nextChar === '<') {
+            const tagEnd = html.indexOf('>', currentCharIndex) + 1;
+            const tag = html.substring(currentCharIndex, tagEnd);
+            aboutElement.innerHTML += tag;
+            currentCharIndex = tagEnd;
+            setTimeout(typeParagraph, 5);
+            return;
+        }
+        
+        aboutElement.innerHTML += nextChar;
+        currentCharIndex++;
+        const delay = (nextChar === '.' || nextChar === '?' || nextChar === '!') ? 150 : 12;
+        setTimeout(typeParagraph, delay);
+    } else {
+        currentParagraph++;
+        currentCharIndex = 0;
+        setTimeout(typeParagraph, 300);
+    }
+}
+
+const aboutSection = document.getElementById('about');
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting && !aboutStarted) {
+            aboutStarted = true;
+            setTimeout(typeParagraph, 300);
+        }
+    });
+}, { threshold: 0.3 });
+observer.observe(aboutSection);
+
+// ============================================
+// CONTACT FORM
+// ============================================
+document.getElementById('contactForm')?.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const btn=e.target.querySelector('button');
+  const originalHTML=btn.innerHTML;
+  btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Securing...';
+  btn.disabled=true;
+  try{
+    const res=await fetch(e.target.action,{method:'POST',body:new FormData(e.target),headers:{'Accept':'application/json'}});
+    if(res.ok){
+      alert('✅ Thanks! Your message is secured and sent! Joy will get back to you within 24 hours. 🛡️');
+      e.target.reset();
+    }else{
+      alert('❌ Oops! Something went wrong. Please WhatsApp me directly.');
+    }
+  }catch(err){
+    alert('📡 Network error. Please WhatsApp me directly.');
+  }
+  btn.innerHTML=originalHTML;
+  btn.disabled=false;
+});
+
+// ============================================
+// CERTIFICATE LIGHTBOX (Single Certificate)
+// ============================================
+document.addEventListener('DOMContentLoaded', function() {
+  const certCard = document.getElementById('certSingle');
+  
+  if (certCard) {
+    certCard.addEventListener('click', function() {
+      const img = this.querySelector('.cert-single-img');
+      if (img) {
+        openLightbox(img.src);
+      }
+    });
+  }
+});
+
+// ============================================
+// RESIZE
+// ============================================
+window.addEventListener('resize',()=>{if(window.innerWidth>767&&mobileMenu.classList.contains('active'))toggleMenu()});
+</script>
+</body>
+</html>
